@@ -1,0 +1,51 @@
+:root{--bg:#f5f7fc;--card:#fff;--text:#131a2b;--muted:#68728a;--line:#e4e8f2;--a:#5b5cf0;--b:#e8509a;--ok:#0eaf82;--shadow:0 12px 34px #1b2a5a18}
+:root[data-theme=dark]{--bg:#0b0f1c;--card:#151b2e;--text:#e9edfa;--muted:#96a1bd;--line:#262f4a;--shadow:0 12px 34px #0007}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.5;transition:background .35s,color .35s;overflow-x:hidden}
+a{color:inherit;text-decoration:none}[hidden]{display:none!important}
+header{position:sticky;top:0;z-index:1000;display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:12px 4vw;background:var(--card);border-bottom:1px solid var(--line)}
+.logo{font-weight:800;font-size:20px;margin-right:auto;display:flex;align-items:center;gap:9px}
+.logo i{font-style:normal;width:36px;height:36px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,var(--a),var(--b));animation:wiggle 4s infinite}
+header nav{display:flex;gap:4px;flex-wrap:wrap}
+header nav a{padding:7px 14px;border-radius:99px;font-weight:600;font-size:14px;transition:.25s}
+header nav a.on,header nav a:hover{background:linear-gradient(120deg,var(--a),var(--b));color:#fff}
+.icon{border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:50%;width:38px;height:38px;cursor:pointer;font-size:17px;transition:transform .4s}.icon:hover{transform:rotate(25deg) scale(1.1)}
+main{max-width:1180px;margin:auto;padding:22px 16px 70px}
+.view{animation:rise .5s ease}
+h1{font-size:clamp(28px,5vw,52px);line-height:1.12;margin-bottom:12px}h2{margin:32px 0 14px}h3{font-size:17px}
+.muted{color:var(--muted);font-size:14px}
+.grad{background:linear-gradient(90deg,var(--a),var(--b),var(--a));background-size:200%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 5s linear infinite}
+.hero{position:relative;padding:52px 34px;border-radius:30px;border:1px solid var(--line);background:var(--card);overflow:hidden;box-shadow:var(--shadow);isolation:isolate}
+.hero:before,.hero:after{content:"";position:absolute;z-index:-1;width:340px;height:340px;border-radius:50%;background:var(--a);filter:blur(80px);opacity:.3;top:-120px;right:-40px;animation:drift 8s ease-in-out infinite alternate}
+.hero:after{background:var(--b);top:auto;bottom:-190px;right:35%;animation-delay:-4s}
+.hero .float{position:absolute;right:7%;top:50%;margin-top:-70px;font-size:110px;animation:float 4s ease-in-out infinite}
+.hero p{max-width:520px;color:var(--muted);margin-bottom:20px}
+.btn{display:inline-block;border:0;border-radius:99px;padding:11px 22px;font:700 14px inherit;font-family:inherit;color:#fff;background:linear-gradient(120deg,var(--a),var(--b),var(--a));background-size:200%;cursor:pointer;transition:.3s}
+.btn:hover{background-position:100%;transform:translateY(-2px);box-shadow:0 10px 22px color-mix(in srgb,var(--a) 40%,transparent)}
+.btn:disabled{opacity:.45;pointer-events:none}.btn.ghost{background:var(--card);color:var(--a);border:1.5px solid var(--a)}.btn.small{padding:6px 14px;font-size:12px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.between{justify-content:space-between}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:var(--shadow)}
+.hover{transition:transform .35s,border-color .35s,opacity .6s}.hover:hover{transform:translateY(-7px);border-color:var(--a)}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .6s,transform .5s}.reveal.in{opacity:1;transform:none}
+input,select,textarea{font:inherit;width:100%;padding:10px 13px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--text);outline:0;transition:box-shadow .25s}
+input:focus,select:focus,textarea:focus{box-shadow:0 0 0 3px color-mix(in srgb,var(--a) 30%,transparent)}
+input[type=checkbox],input[type=radio]{width:auto;accent-color:var(--a)}
+.form{display:grid;gap:11px}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:3px 11px;border-radius:99px;background:color-mix(in srgb,var(--a) 15%,transparent);color:var(--a)}
+.tag.ok{background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:18px 0;text-align:center}.stats b{display:block;font-size:28px;color:var(--a)}
+.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:14px}td,th{text-align:left;padding:9px;border-bottom:1px solid var(--line)}
+.modal{position:fixed;inset:0;z-index:2000;background:#0008;display:grid;place-items:center;padding:16px;animation:fade .25s}
+.modal>div{width:min(560px,100%);max-height:88vh;overflow:auto;animation:pop .4s cubic-bezier(.2,1.5,.4,1)}
+.toast{position:fixed;z-index:3000;left:50%;bottom:24px;transform:translateX(-50%);background:#131a2b;color:#fff;padding:12px 22px;border-radius:99px;box-shadow:0 10px 30px #0006;animation:rise .35s;max-width:92vw}
+.confetti{position:fixed;top:-14px;width:9px;height:14px;z-index:2500;pointer-events:none;animation:fall linear forwards}
+.map{height:520px;border-radius:20px;overflow:hidden;border:1px solid var(--line);z-index:0}
+:root[data-theme=dark] .osm .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.95) contrast(.9)}
+.split{display:grid;grid-template-columns:360px 1fr;gap:16px;align-items:start}
+@media(max-width:800px){.split{grid-template-columns:1fr}.map{height:380px}.hero{padding:32px 20px}.hero .float{display:none}}
+@keyframes rise{from{opacity:0;margin-top:18px}}@keyframes fade{from{opacity:0}}@keyframes pop{from{transform:scale(.7);opacity:0}}
+@keyframes float{50%{transform:translateY(-18px) rotate(5deg)}}@keyframes flow{to{background-position:200%}}
+@keyframes drift{to{transform:translate(-70px,50px) scale(1.2)}}@keyframes wiggle{90%{transform:rotate(0)}93%{transform:rotate(-12deg)}96%{transform:rotate(12deg)}}
+@keyframes fall{to{transform:translateY(112vh) rotate(720deg)}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}}
